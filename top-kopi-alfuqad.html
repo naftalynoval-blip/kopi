@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Kopi Alfuqad — Hangat dalam setiap cerita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cb:#4B2E1E;--cl:#F5E6D3;--ce:#1B1B1B;--cg:#C68B3C;--cgreen:#3D6B4A;
+  --cb2:#6B3F26;--cl2:#EDD5BE;--cglow:rgba(198,139,60,0.4);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ce);color:var(--cl);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;cursor:none;
+}
+
+/* CUSTOM CURSOR */
+#cursor{
+  position:fixed;width:20px;height:20px;
+  border-radius:50%;background:var(--cg);
+  pointer-events:none;z-index:99999;
+  transform:translate(-50%,-50%);
+  transition:transform .15s ease,width .2s,height .2s,background .2s;
+  mix-blend-mode:difference;
+}
+#cursor-ring{
+  position:fixed;width:40px;height:40px;
+  border-radius:50%;border:1.5px solid var(--cg);
+  pointer-events:none;z-index:99998;
+  transform:translate(-50%,-50%);
+  transition:all .35s cubic-bezier(.25,.46,.45,.94);
+  opacity:.6;
+}
+body:has(.clickable:hover) #cursor{width:50px;height:50px;background:rgba(198,139,60,.3)}
+body:has(.clickable:hover) #cursor-ring{width:70px;height:70px;opacity:.9}
+
+/* LOADING SCREEN */
+#loader{
+  position:fixed;inset:0;z-index:99997;
+  background:var(--ce);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2rem;transition:opacity .8s ease,visibility .8s;
+}
+#loader.hidden{opacity:0;visibility:hidden}
+.loader-bean{
+  width:60px;height:60px;
+  animation:beanSpin 1.5s ease-in-out infinite;
+}
+@keyframes beanSpin{
+  0%{transform:rotate(0deg) scale(1)}
+  50%{transform:rotate(180deg) scale(1.2)}
+  100%{transform:rotate(360deg) scale(1)}
+}
+.loader-text{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;color:var(--cg);
+  letter-spacing:.2em;
+  animation:pulse .8s ease-in-out infinite alternate;
+}
+.loader-bar{width:200px;height:2px;background:rgba(198,139,60,.2);border-radius:2px;overflow:hidden}
+.loader-fill{
+  height:100%;background:linear-gradient(90deg,var(--cb),var(--cg));
+  border-radius:2px;width:0;
+  transition:width 2s cubic-bezier(.25,.46,.45,.94);
+}
+@keyframes pulse{from{opacity:.4}to{opacity:1}}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 3rem;
+  backdrop-filter:blur(20px);
+  background:rgba(27,27,27,.7);
+  border-bottom:1px solid rgba(198,139,60,.15);
+  transition:all .4s;
+}
+nav.scrolled{background:rgba(15,8,4,.92);padding:.8rem 3rem}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;font-weight:700;
+  color:var(--cg);letter-spacing:.1em;
+  display:flex;align-items:center;gap:.5rem;
+}
+.nav-logo svg{width:32px;height:32px}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(245,230,211,.6);text-decoration:none;
+  transition:color .3s;
+}
+.nav-links a:hover{color:var(--cg)}
+
+/* HERO */
+#hero{
+  min-height:100vh;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 20% 50%,rgba(75,46,30,.8) 0%,transparent 60%),
+            radial-gradient(ellipse at 80% 50%,rgba(198,139,60,.15) 0%,transparent 60%),
+            radial-gradient(ellipse at 50% 100%,rgba(75,46,30,.5) 0%,transparent 50%),
+            var(--ce);
+}
+/* Animated cafe background elements */
+.bg-circles{position:absolute;inset:0;overflow:hidden}
+.bg-circle{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(198,139,60,.1);
+  animation:circleFloat 8s ease-in-out infinite;
+}
+.bg-circle:nth-child(1){width:300px;height:300px;top:-50px;left:-100px;animation-delay:0s}
+.bg-circle:nth-child(2){width:500px;height:500px;top:200px;right:-200px;animation-delay:2s}
+.bg-circle:nth-child(3){width:200px;height:200px;bottom:100px;left:30%;animation-delay:4s}
+@keyframes circleFloat{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.05) rotate(5deg)}}
+
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;
+  max-width:1200px;width:100%;
+  padding:0 2rem;
+}
+.hero-eyebrow{
+  font-family:'DM Sans',sans-serif;
+  font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--cg);margin-bottom:1.5rem;
+  opacity:0;animation:fadeUp .8s .3s forwards;
+}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.5rem,7vw,6rem);
+  font-weight:900;line-height:1.05;
+  color:var(--cl);margin-bottom:.5rem;
+  opacity:0;animation:fadeUp .8s .5s forwards;
+}
+.hero-title .gold{color:var(--cg)}
+.hero-subtitle{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1rem,2.5vw,1.5rem);
+  font-weight:300;color:rgba(245,230,211,.75);
+  font-style:italic;margin-bottom:3rem;
+  opacity:0;animation:fadeUp .8s .7s forwards;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* CHARACTERS SCENE */
+.characters-scene{
+  display:flex;align-items:flex-end;justify-content:center;
+  gap:2rem;margin:2rem auto;
+  max-width:900px;
+  opacity:0;animation:fadeUp .8s .9s forwards;
+}
+.character-wrapper{
+  display:flex;flex-direction:column;align-items:center;gap:.8rem;
+  cursor:pointer;transition:transform .3s;
+}
+.character-wrapper:hover{transform:translateY(-8px)}
+.character-svg{
+  width:clamp(120px,18vw,180px);
+  filter:drop-shadow(0 20px 40px rgba(0,0,0,.5));
+  transition:filter .3s;
+}
+.character-wrapper:hover .character-svg{
+  filter:drop-shadow(0 25px 50px rgba(198,139,60,.4));
+}
+.char-name{
+  font-family:'Playfair Display',serif;
+  font-size:.9rem;color:var(--cg);
+  letter-spacing:.1em;
+}
+.char-role{
+  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(245,230,211,.5);
+}
+.char-badge{
+  font-size:.6rem;padding:.25rem .7rem;
+  border:1px solid rgba(198,139,60,.4);
+  border-radius:20px;color:var(--cg);
+  letter-spacing:.1em;
+}
+
+/* CTA */
+.cta-btn{
+  display:inline-flex;align-items:center;gap:.8rem;
+  padding:1rem 2.5rem;
+  background:linear-gradient(135deg,var(--cb),var(--cg));
+  color:var(--cl);font-family:'DM Sans',sans-serif;
+  font-size:.85rem;font-weight:500;letter-spacing:.1em;
+  border:none;border-radius:50px;cursor:pointer;
+  text-decoration:none;
+  box-shadow:0 8px 30px rgba(198,139,60,.3),0 0 60px rgba(198,139,60,.1);
+  transition:all .3s;
+  opacity:0;animation:fadeUp .8s 1.1s forwards;
+}
+.cta-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 15px 50px rgba(198,139,60,.5),0 0 80px rgba(198,139,60,.2);
+}
+.cta-btn svg{transition:transform .3s}
+.cta-btn:hover svg{transform:translateX(5px)}
+
+/* STEAM PARTICLES */
+.steam-container{position:relative;display:inline-block}
+.steam{
+  position:absolute;bottom:80%;
+  width:4px;border-radius:2px;
+  background:linear-gradient(to top,rgba(255,255,255,.6),transparent);
+  animation:steamRise 2s ease-in infinite;
+  opacity:0;
+}
+@keyframes steamRise{
+  0%{opacity:0;transform:translateY(0) scaleX(1)}
+  20%{opacity:.7}
+  80%{opacity:.4;transform:translateY(-40px) scaleX(2) rotate(5deg)}
+  100%{opacity:0;transform:translateY(-60px) scaleX(0)}
+}
+
+/* SECTION COMMONS */
+section{padding:7rem 2rem}
+.section-eyebrow{
+  font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--cg);margin-bottom:1rem;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3.5rem);
+  font-weight:700;color:var(--cl);
+  line-height:1.15;margin-bottom:1.5rem;
+}
+.section-title .gold{color:var(--cg)}
+.section-body{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;font-weight:300;
+  color:rgba(245,230,211,.7);
+  line-height:1.8;
+}
+
+/* ABOUT */
+#about{
+  background:linear-gradient(180deg,var(--ce) 0%,rgba(75,46,30,.15) 50%,var(--ce) 100%);
+  position:relative;overflow:hidden;
+}
+.about-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:6rem;
+  align-items:center;
+}
+.about-deco{
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.about-circle-bg{
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(75,46,30,.5) 0%,rgba(27,27,27,0) 70%);
+  position:absolute;
+}
+.about-coffee-icon{
+  position:relative;z-index:1;
+  filter:drop-shadow(0 0 40px rgba(198,139,60,.3));
+}
+.about-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem;
+}
+.stat-card{
+  padding:1.2rem;
+  background:rgba(75,46,30,.2);
+  border:1px solid rgba(198,139,60,.15);
+  border-radius:12px;backdrop-filter:blur(10px);
+}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;font-weight:700;color:var(--cg);
+}
+.stat-label{
+  font-size:.7rem;letter-spacing:.1em;
+  color:rgba(245,230,211,.5);text-transform:uppercase;
+  margin-top:.2rem;
+}
+
+/* BREWING LAB */
+#brewing{
+  background:var(--ce);
+  position:relative;overflow:hidden;
+}
+.brewing-container{max-width:1100px;margin:0 auto}
+.brew-steps{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  justify-content:center;margin:3rem 0;
+}
+.brew-step{
+  padding:.7rem 1.5rem;
+  border:1px solid rgba(198,139,60,.3);
+  border-radius:30px;cursor:pointer;
+  font-size:.8rem;letter-spacing:.1em;
+  color:rgba(245,230,211,.6);
+  transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.brew-step::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--cb),var(--cg));
+  opacity:0;transition:opacity .3s;z-index:-1;
+}
+.brew-step:hover,.brew-step.active{color:var(--cl);border-color:transparent}
+.brew-step:hover::before,.brew-step.active::before{opacity:1}
+.brew-machine{
+  max-width:700px;margin:0 auto;
+  background:rgba(75,46,30,.1);
+  border:1px solid rgba(198,139,60,.15);
+  border-radius:20px;padding:3rem;
+  backdrop-filter:blur(10px);
+  min-height:350px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;position:relative;overflow:hidden;
+  transition:all .5s;
+}
+.brew-machine::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(198,139,60,.08) 0%,transparent 70%);
+}
+.brew-display{
+  position:relative;z-index:1;
+}
+.brew-icon{
+  font-size:4rem;margin-bottom:1rem;
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.brew-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;color:var(--cg);margin-bottom:.8rem;
+}
+.brew-desc{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;color:rgba(245,230,211,.7);
+  line-height:1.7;max-width:400px;
+}
+.brew-progress{
+  display:flex;gap:.5rem;margin-top:2rem;
+  justify-content:center;
+}
+.brew-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(198,139,60,.2);
+  transition:all .3s;
+}
+.brew-dot.active{
+  background:var(--cg);
+  box-shadow:0 0 10px var(--cglow);
+}
+
+/* MENU */
+#menu{
+  background:linear-gradient(180deg,var(--ce) 0%,rgba(27,20,15,.8) 100%);
+}
+.menu-grid{
+  max-width:1200px;margin:3rem auto 0;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;
+}
+.menu-card{
+  position:relative;border-radius:20px;overflow:hidden;
+  background:rgba(75,46,30,.12);
+  border:1px solid rgba(198,139,60,.1);
+  padding:2rem;cursor:pointer;
+  transition:all .4s cubic-bezier(.25,.46,.45,.94);
+  group:hover;
+}
+.menu-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(75,46,30,.4),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.menu-card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(198,139,60,.4);
+  box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 30px rgba(198,139,60,.1);
+}
+.menu-card:hover::before{opacity:1}
+.menu-emoji{font-size:3rem;margin-bottom:1rem;display:block}
+.menu-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;color:var(--cl);margin-bottom:.5rem;
+}
+.menu-desc{
+  font-size:.85rem;color:rgba(245,230,211,.55);
+  line-height:1.6;margin-bottom:1rem;
+}
+.menu-price{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;color:var(--cg);font-weight:700;
+}
+.menu-tag{
+  position:absolute;top:1rem;right:1rem;
+  font-size:.6rem;padding:.25rem .7rem;
+  background:rgba(198,139,60,.15);
+  border:1px solid rgba(198,139,60,.3);
+  border-radius:20px;color:var(--cg);
+  letter-spacing:.1em;text-transform:uppercase;
+}
+.glow-effect{
+  position:absolute;bottom:-50%;left:50%;
+  transform:translateX(-50%);
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(198,139,60,.15) 0%,transparent 70%);
+  transition:all .4s;opacity:0;
+}
+.menu-card:hover .glow-effect{bottom:-20%;opacity:1}
+
+/* TEAM */
+#team{
+  background:var(--ce);
+  position:relative;
+}
+.team-grid{
+  max-width:1100px;margin:4rem auto 0;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2rem;
+}
+.team-card{
+  text-align:center;padding:2.5rem 1.5rem;
+  background:rgba(75,46,30,.08);
+  border:1px solid rgba(198,139,60,.1);
+  border-radius:20px;
+  transition:all .4s;cursor:pointer;
+  position:relative;overflow:hidden;
+}
+.team-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--cg),transparent);
+  transform:scaleX(0);transition:transform .4s;
+}
+.team-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(198,139,60,.3);
+  background:rgba(75,46,30,.2);
+}
+.team-card:hover::after{transform:scaleX(1)}
+.team-avatar{
+  width:140px;height:140px;margin:0 auto 1.5rem;
+  position:relative;
+}
+.team-avatar svg{width:100%;height:100%;filter:drop-shadow(0 10px 30px rgba(0,0,0,.4))}
+.team-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;color:var(--cl);margin-bottom:.4rem;
+}
+.team-role{
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--cg);margin-bottom:1rem;
+}
+.team-bio{
+  font-size:.85rem;color:rgba(245,230,211,.55);
+  line-height:1.7;
+}
+.idle-indicator{
+  position:absolute;top:1rem;right:1rem;
+  width:8px;height:8px;border-radius:50%;
+  background:#4ade80;
+  box-shadow:0 0 8px #4ade80;
+  animation:blink 2s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* GALLERY */
+#gallery{
+  background:linear-gradient(180deg,var(--ce) 0%,rgba(75,46,30,.1) 100%);
+  overflow:hidden;
+}
+.gallery-track{
+  display:flex;gap:1.5rem;margin-top:3rem;
+  overflow-x:auto;padding:1rem .5rem 2rem;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(198,139,60,.3) transparent;
+  cursor:grab;
+}
+.gallery-track:active{cursor:grabbing}
+.gallery-item{
+  flex:0 0 300px;height:380px;
+  border-radius:16px;overflow:hidden;
+  position:relative;scroll-snap-align:center;
+  transition:transform .4s;
+}
+.gallery-item:hover{transform:scale(1.03)}
+.gallery-item-bg{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:8rem;
+  transition:transform .4s;
+}
+.gallery-item:hover .gallery-item-bg{transform:scale(1.1)}
+.gallery-item-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(27,27,27,.9) 0%,transparent 60%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:1.5rem;
+}
+.gallery-item-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;color:var(--cl);margin-bottom:.3rem;
+}
+.gallery-item-sub{
+  font-size:.75rem;color:rgba(245,230,211,.5);letter-spacing:.1em;
+}
+
+/* MINI GAME */
+#minigame{
+  background:var(--ce);padding:5rem 2rem;
+}
+.game-container{
+  max-width:700px;margin:0 auto;text-align:center;
+}
+.game-board{
+  background:rgba(75,46,30,.1);
+  border:1px solid rgba(198,139,60,.15);
+  border-radius:20px;padding:3rem;
+  backdrop-filter:blur(10px);
+  margin:2rem 0;position:relative;
+}
+.game-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;color:var(--cg);margin-bottom:2rem;
+}
+.recipe-ingredients{
+  display:flex;flex-wrap:wrap;gap:.8rem;
+  justify-content:center;margin-bottom:2rem;
+}
+.ingredient{
+  padding:.6rem 1.2rem;
+  border:1px solid rgba(198,139,60,.3);
+  border-radius:30px;cursor:pointer;
+  font-size:.8rem;color:rgba(245,230,211,.7);
+  transition:all .25s;user-select:none;
+}
+.ingredient:hover{
+  background:rgba(198,139,60,.15);color:var(--cl);
+  border-color:var(--cg);
+}
+.ingredient.selected{
+  background:rgba(198,139,60,.3);color:var(--cl);
+  border-color:var(--cg);
+}
+.game-result{
+  min-height:60px;display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:1.2rem;
+  color:rgba(245,230,211,.7);font-style:italic;
+}
+.game-btn{
+  padding:.8rem 2rem;
+  background:linear-gradient(135deg,var(--cb),var(--cg));
+  border:none;border-radius:30px;cursor:pointer;
+  color:var(--cl);font-size:.8rem;letter-spacing:.1em;
+  transition:all .3s;margin:.5rem;
+}
+.game-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 25px rgba(198,139,60,.3);
+}
+.cup-progress{
+  display:flex;gap:.5rem;justify-content:center;
+  margin:1.5rem 0;font-size:1.5rem;
+}
+
+/* CLOSING */
+#closing{
+  background:linear-gradient(180deg,var(--ce) 0%,rgba(75,46,30,.4) 50%,rgba(198,139,60,.15) 100%);
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;position:relative;overflow:hidden;
+  padding:5rem 2rem;
+}
+.closing-chars{
+  display:flex;justify-content:center;gap:2rem;
+  margin-bottom:3rem;
+  flex-wrap:wrap;
+}
+.closing-chars .character-svg{
+  width:clamp(80px,15vw,130px);
+  animation:idle 3s ease-in-out infinite;
+}
+.closing-chars .character-svg:nth-child(2){animation-delay:.5s}
+.closing-chars .character-svg:nth-child(3){animation-delay:1s}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.closing-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,6vw,4.5rem);
+  font-weight:900;color:var(--cl);
+  line-height:1.1;margin-bottom:1.5rem;
+}
+.closing-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1rem,2.5vw,1.4rem);
+  font-style:italic;color:var(--cg);
+  margin-bottom:3rem;
+}
+.closing-tagline{
+  font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;
+  color:rgba(245,230,211,.4);
+}
+/* Sunset particles */
+.sunset-particle{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle,rgba(198,139,60,.6) 0%,transparent 70%);
+  animation:particleFloat 6s ease-in-out infinite;
+}
+@keyframes particleFloat{
+  0%,100%{transform:translateY(0) scale(1);opacity:.3}
+  50%{transform:translateY(-30px) scale(1.2);opacity:.6}
+}
+
+/* FOOTER */
+footer{
+  background:rgba(0,0,0,.8);
+  border-top:1px solid rgba(198,139,60,.1);
+  padding:2rem;text-align:center;
+}
+.footer-text{
+  font-size:.75rem;letter-spacing:.1em;
+  color:rgba(245,230,211,.3);
+}
+.footer-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;color:var(--cg);margin-bottom:.5rem;
+}
+
+/* SCROLL ANIMATION */
+.reveal{
+  opacity:0;transform:translateY(40px);
+  transition:opacity .8s cubic-bezier(.25,.46,.45,.94),
+            transform .8s cubic-bezier(.25,.46,.45,.94);
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* CHARACTER ACTION POPUP */
+.char-action{
+  position:fixed;bottom:3rem;left:50%;transform:translateX(-50%);
+  background:rgba(27,27,27,.9);
+  border:1px solid rgba(198,139,60,.4);
+  border-radius:12px;padding:1rem 2rem;
+  backdrop-filter:blur(20px);
+  text-align:center;z-index:100;
+  opacity:0;transform:translateX(-50%) translateY(20px);
+  transition:all .4s;pointer-events:none;
+  min-width:260px;
+}
+.char-action.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.char-action-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;color:var(--cl);font-style:italic;
+}
+.char-action-sub{font-size:.7rem;color:var(--cg);margin-top:.3rem;letter-spacing:.1em}
+
+/* GLASSMORPHISM PANEL */
+.glass{
+  background:rgba(75,46,30,.1);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(198,139,60,.1);
+  border-radius:16px;
+}
+
+/* DIVIDER */
+.divider{
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(198,139,60,.3),transparent);
+  margin:0 auto;max-width:600px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .characters-scene{gap:1rem}
+  section{padding:5rem 1.5rem}
+  .about-circle-bg{width:280px;height:280px}
+}
+@media(max-width:480px){
+  .team-grid{grid-template-columns:1fr}
+  .characters-scene{gap:.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <svg class="loader-bean" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="30" cy="30" rx="22" ry="28" fill="#4B2E1E" stroke="#C68B3C" stroke-width="2"/>
+    <path d="M30 8 Q38 30 30 52" stroke="#C68B3C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="30" cy="30" rx="22" ry="28" fill="none" stroke="#C68B3C" stroke-width="1.5" opacity="0.4"/>
+  </svg>
+  <div class="loader-text">Top Kopi Alfuqad</div>
+  <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+</div>
+
+<!-- CHARACTER ACTION POPUP -->
+<div class="char-action" id="charAction">
+  <div class="char-action-text" id="charActionText">Membuat espresso spesial...</div>
+  <div class="char-action-sub" id="charActionSub">RAHMAT · HEAD BARISTA</div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <svg viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="14" fill="#4B2E1E" stroke="#C68B3C" stroke-width="1.5"/>
+      <ellipse cx="16" cy="16" rx="7" ry="9" fill="#C68B3C" opacity="0.8"/>
+      <path d="M16 9 Q19 16 16 23" stroke="#4B2E1E" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+    Top Kopi Alfuqad
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang Kami</a></li>
+    <li><a href="#brewing">Brewing Lab</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#team">Tim</a></li>
+    <li><a href="#gallery">Galeri</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="bg-circles">
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Sejak 2020 · Makassar, Indonesia ✦</p>
+    <h1 class="hero-title">Top Kopi<br><span class="gold">Alfuqad</span></h1>
+    <p class="hero-subtitle">"Seduhan Rasa, Cerita, dan Persahabatan"</p>
+    
+    <!-- CHARACTERS -->
+    <div class="characters-scene">
+      <!-- DARMA -->
+      <div class="character-wrapper clickable" data-char="darma" onclick="triggerChar('darma')">
+        <div class="steam-container">
+          <svg class="character-svg" id="charDarma" viewBox="0 0 160 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Body -->
+            <rect x="45" y="120" width="70" height="80" rx="12" fill="#2C5F3C"/>
+            <!-- Apron -->
+            <path d="M55 125 L55 195 Q80 200 105 195 L105 125 Z" fill="#3D6B4A" opacity="0.7"/>
+            <!-- Arms -->
+            <rect x="20" y="122" width="28" height="16" rx="8" fill="#2C5F3C"/>
+            <rect x="112" y="122" width="28" height="16" rx="8" fill="#2C5F3C"/>
+            <!-- Hands with grinder -->
+            <rect x="15" y="130" width="20" height="30" rx="6" fill="#8B6350"/>
+            <rect x="125" y="130" width="20" height="30" rx="6" fill="#8B6350"/>
+            <!-- Grinder body -->
+            <rect x="58" y="135" width="44" height="55" rx="8" fill="#4B2E1E"/>
+            <rect x="62" y="139" width="36" height="38" rx="5" fill="#6B3F26"/>
+            <circle cx="80" cy="158" r="12" fill="#C68B3C" opacity="0.8"/>
+            <rect x="77" y="138" width="6" height="22" rx="3" fill="#C68B3C"/>
+            <!-- Coffee beans particles (hidden by default, shown on click) -->
+            <circle class="bean-particle" cx="70" cy="195" r="4" fill="#C68B3C" opacity="0"/>
+            <circle class="bean-particle" cx="90" cy="198" r="3" fill="#8B6350" opacity="0"/>
+            <circle class="bean-particle" cx="80" cy="200" r="3.5" fill="#C68B3C" opacity="0"/>
+            <!-- Head -->
+            <circle cx="80" cy="92" r="36" fill="#D4A574"/>
+            <!-- Face -->
+            <ellipse cx="70" cy="95" rx="5" ry="6" fill="#1B1B1B"/>
+            <ellipse cx="90" cy="95" rx="5" ry="6" fill="#1B1B1B"/>
+            <ellipse cx="71" cy="93" rx="2" ry="2.5" fill="white"/>
+            <ellipse cx="91" cy="93" rx="2" ry="2.5" fill="white"/>
+            <path d="M72 106 Q80 113 88 106" stroke="#4B2E1E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Hair -->
+            <path d="M50 85 Q55 60 80 58 Q105 60 110 85 L105 80 Q80 65 55 80 Z" fill="#1B1B1B"/>
+            <!-- Hat -->
+            <rect x="55" y="64" width="50" height="14" rx="7" fill="white"/>
+            <rect x="62" y="50" width="36" height="18" rx="4" fill="white"/>
+            <path d="M62 64 L62 50" stroke="#ddd" stroke-width="0.5"/>
+            <path d="M98 64 L98 50" stroke="#ddd" stroke-width="0.5"/>
+            <!-- Cheeks -->
+            <ellipse cx="65" cy="103" rx="8" ry="5" fill="#E8926A" opacity="0.4"/>
+            <ellipse cx="95" cy="103" rx="8" ry="5" fill="#E8926A" opacity="0.4"/>
+          </svg>
+          <div class="steam" style="left:55%;height:25px;animation-delay:0s"></div>
+          <div class="steam" style="left:60%;height:20px;animation-delay:.7s"></div>
+        </div>
+        <span class="char-name">Darma</span>
+        <span class="char-role">Coffee Grinder Specialist</span>
+        <span class="char-badge">Grind Master</span>
+      </div>
+
+      <!-- RAHMAT (CENTER - BIGGER) -->
+      <div class="character-wrapper clickable" data-char="rahmat" onclick="triggerChar('rahmat')" style="transform-origin:bottom center">
+        <div class="steam-container">
+          <svg class="character-svg" id="charRahmat" viewBox="0 0 160 240" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:clamp(150px,22vw,220px)">
+            <!-- Body -->
+            <rect x="38" y="130" width="84" height="90" rx="14" fill="#4B2E1E"/>
+            <!-- Apron white -->
+            <path d="M50 135 L50 218 Q80 224 110 218 L110 135 Z" fill="white" opacity="0.12"/>
+            <rect x="60" y="135" width="40" height="70" rx="6" fill="white" opacity="0.08"/>
+            <!-- Arms -->
+            <rect x="10" y="132" width="32" height="18" rx="9" fill="#4B2E1E"/>
+            <rect x="118" y="132" width="32" height="18" rx="9" fill="#4B2E1E"/>
+            <!-- Hands -->
+            <circle cx="20" cy="158" r="14" fill="#C68B50"/>
+            <circle cx="140" cy="158" r="14" fill="#C68B50"/>
+            <!-- Coffee cup in right hand -->
+            <rect x="128" y="162" width="22" height="28" rx="5" fill="white"/>
+            <path d="M150 172 Q156 172 156 178 Q156 184 150 184" stroke="#ddd" stroke-width="2" fill="none"/>
+            <ellipse cx="139" cy="164" rx="10" ry="3" fill="#C68B3C" opacity="0.8"/>
+            <!-- Steam from cup -->
+            <path d="M133 162 Q131 155 133 150" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round" class="cup-steam"/>
+            <path d="M139 160 Q137 152 139 147" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round" class="cup-steam" style="animation-delay:.4s"/>
+            <path d="M145 162 Q143 155 145 150" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round" class="cup-steam" style="animation-delay:.8s"/>
+            <!-- Head -->
+            <circle cx="80" cy="98" r="40" fill="#C68B50"/>
+            <!-- Face -->
+            <ellipse cx="68" cy="100" rx="6" ry="7" fill="#1B1B1B"/>
+            <ellipse cx="92" cy="100" rx="6" ry="7" fill="#1B1B1B"/>
+            <ellipse cx="69.5" cy="98" rx="2.5" ry="3" fill="white"/>
+            <ellipse cx="93.5" cy="98" rx="2.5" ry="3" fill="white"/>
+            <path d="M70 114 Q80 122 90 114" stroke="#4B2E1E" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- Eyebrows -->
+            <path d="M62 92 Q68 89 74 91" stroke="#4B2E1E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M86 91 Q92 89 98 92" stroke="#4B2E1E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Hair -->
+            <path d="M42 95 Q46 65 80 62 Q114 65 118 95 L112 87 Q80 70 48 87 Z" fill="#1B1B1B"/>
+            <!-- Chef Hat -->
+            <rect x="50" y="68" width="60" height="16" rx="8" fill="white"/>
+            <rect x="58" y="50" width="44" height="22" rx="5" fill="white"/>
+            <path d="M58 68 L58 50" stroke="#eee" stroke-width="0.5"/>
+            <path d="M102 68 L102 50" stroke="#eee" stroke-width="0.5"/>
+            <!-- Cheeks -->
+            <ellipse cx="62" cy="110" rx="9" ry="6" fill="#E8926A" opacity="0.45"/>
+            <ellipse cx="98" cy="110" rx="9" ry="6" fill="#E8926A" opacity="0.45"/>
+            <!-- Name badge -->
+            <rect x="62" y="165" width="36" height="16" rx="4" fill="rgba(198,139,60,0.3)"/>
+            <text x="80" y="177" font-size="7" fill="#C68B3C" text-anchor="middle" font-family="sans-serif">RAHMAT</text>
+          </svg>
+          <div class="steam" style="left:82%;height:35px;animation-delay:.2s"></div>
+          <div class="steam" style="left:87%;height:28px;animation-delay:.9s"></div>
+          <div class="steam" style="left:77%;height:20px;animation-delay:1.5s"></div>
+        </div>
+        <span class="char-name">Rahmat</span>
+        <span class="char-role">Head Barista</span>
+        <span class="char-badge">⭐ Espresso Expert</span>
+      </div>
+
+      <!-- NOPAL -->
+      <div class="character-wrapper clickable" data-char="nopal" onclick="triggerChar('nopal')">
+        <div class="steam-container">
+          <svg class="character-svg" id="charNopal" viewBox="0 0 160 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Body -->
+            <rect x="42" y="118" width="76" height="82" rx="12" fill="#6B3A7D"/>
+            <!-- Apron -->
+            <path d="M53 123 L53 197 Q80 203 107 197 L107 123 Z" fill="#7D4A92" opacity="0.7"/>
+            <!-- Arms -->
+            <rect x="15" y="120" width="30" height="16" rx="8" fill="#6B3A7D"/>
+            <rect x="115" y="120" width="30" height="16" rx="8" fill="#6B3A7D"/>
+            <!-- Hands -->
+            <circle cx="22" cy="145" r="13" fill="#B8876A"/>
+            <circle cx="138" cy="145" r="13" fill="#B8876A"/>
+            <!-- Milk pitcher in left hand -->
+            <rect x="10" y="143" width="22" height="30" rx="5" fill="#E8E8E8"/>
+            <path d="M10 148 Q5 148 5 153 Q5 158 10 158" stroke="#ddd" stroke-width="1.5" fill="none"/>
+            <ellipse cx="21" cy="143" rx="10" ry="3" fill="#C68B3C" opacity="0.6"/>
+            <!-- Latte art cup in right hand -->
+            <rect x="128" y="148" width="22" height="24" rx="5" fill="white"/>
+            <ellipse cx="139" cy="148" rx="10" ry="3.5" fill="#F5E6D3"/>
+            <!-- Heart latte art -->
+            <path d="M133 150 Q135 147 137 150 Q139 147 141 150 Q141 155 137 158 Q133 155 133 150 Z" fill="#C68B3C" opacity="0.7"/>
+            <!-- Head -->
+            <circle cx="80" cy="90" r="36" fill="#B8876A"/>
+            <!-- Face -->
+            <ellipse cx="69" cy="93" rx="5.5" ry="7" fill="#1B1B1B"/>
+            <ellipse cx="91" cy="93" rx="5.5" ry="7" fill="#1B1B1B"/>
+            <ellipse cx="70.5" cy="91" rx="2.5" ry="3" fill="white"/>
+            <ellipse cx="92.5" cy="91" rx="2.5" ry="3" fill="white"/>
+            <path d="M71 104 Q80 112 89 104" stroke="#4B2E1E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Hair - curly -->
+            <path d="M46 82 Q50 58 80 56 Q110 58 114 82" fill="#1B1B1B"/>
+            <circle cx="51" cy="74" r="8" fill="#1B1B1B"/>
+            <circle cx="63" cy="62" r="9" fill="#1B1B1B"/>
+            <circle cx="80" cy="58" r="10" fill="#1B1B1B"/>
+            <circle cx="97" cy="62" r="9" fill="#1B1B1B"/>
+            <circle cx="109" cy="74" r="8" fill="#1B1B1B"/>
+            <!-- Hat -->
+            <rect x="55" y="62" width="50" height="13" rx="6.5" fill="white"/>
+            <rect x="62" y="50" width="36" height="16" rx="4" fill="white"/>
+            <!-- Cheeks -->
+            <ellipse cx="64" cy="101" rx="8" ry="5" fill="#E8926A" opacity="0.45"/>
+            <ellipse cx="96" cy="101" rx="8" ry="5" fill="#E8926A" opacity="0.45"/>
+          </svg>
+          <div class="steam" style="left:78%;height:22px;animation-delay:.4s"></div>
+          <div class="steam" style="left:83%;height:18px;animation-delay:1.2s"></div>
+        </div>
+        <span class="char-name">Nopal</span>
+        <span class="char-role">Latte Art Artist</span>
+        <span class="char-badge">Art Maestro</span>
+      </div>
+    </div>
+
+    <a href="#brewing" class="cta-btn clickable">
+      Mulai Meracik Kopi
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid reveal">
+    <div>
+      <p class="section-eyebrow">✦ Kisah Kami</p>
+      <h2 class="section-title">Lahir dari <span class="gold">Cinta</span><br>Terhadap Kopi</h2>
+      <p class="section-body">
+        Top Kopi Alfuqad lahir dari sebuah impian sederhana tiga sahabat—Rahmat, Darma, dan Nopal—yang percaya bahwa secangkir kopi bukan sekadar minuman. Di balik setiap tegukan, tersimpan cerita tentang biji-biji terbaik dari pegunungan Sulawesi, diracik dengan penuh kasih dan keahlian.
+      </p>
+      <br>
+      <p class="section-body">
+        Dari dapur kecil ke sebuah ruang yang hangat dan nyaman, kami menghadirkan pengalaman kopi yang autentik, modern, dan penuh jiwa—seperti percakapan pertama di pagi hari.
+      </p>
+      <div class="about-stats reveal">
+        <div class="stat-card">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Tahun Berdiri</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">12</div>
+          <div class="stat-label">Signature Menu</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Master Barista</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">10K+</div>
+          <div class="stat-label">Pelanggan Setia</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-deco reveal">
+      <div class="about-circle-bg"></div>
+      <svg class="about-coffee-icon" viewBox="0 0 280 280" width="280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Espresso machine -->
+        <rect x="50" y="120" width="180" height="120" rx="16" fill="#2C1810"/>
+        <rect x="60" y="130" width="160" height="100" rx="12" fill="#3D2218"/>
+        <!-- Machine details -->
+        <rect x="80" y="148" width="120" height="64" rx="8" fill="#4B2E1E"/>
+        <circle cx="140" cy="180" r="25" fill="#1B1B1B" stroke="#C68B3C" stroke-width="2"/>
+        <circle cx="140" cy="180" r="18" fill="#2C1810"/>
+        <circle cx="140" cy="180" r="10" fill="#C68B3C" opacity="0.6"/>
+        <!-- Portafilter -->
+        <rect x="122" y="205" width="36" height="14" rx="4" fill="#1B1B1B"/>
+        <rect x="126" y="218" width="28" height="8" rx="2" fill="#2C1810"/>
+        <!-- Steam wand -->
+        <rect x="195" y="140" width="8" height="50" rx="4" fill="#888"/>
+        <circle cx="199" cy="195" r="6" fill="#666"/>
+        <!-- Cup -->
+        <rect x="110" y="232" width="60" height="38" rx="6" fill="white"/>
+        <path d="M170 244 Q180 244 180 252 Q180 260 170 260" stroke="#ddd" stroke-width="2.5" fill="none"/>
+        <ellipse cx="140" cy="233" rx="28" ry="5" fill="#F5E6D3"/>
+        <!-- Coffee surface -->
+        <ellipse cx="140" cy="235" rx="24" ry="4" fill="#C68B3C" opacity="0.8"/>
+        <!-- Latte art heart -->
+        <path d="M130 237 Q133 233 136 237 Q139 233 142 237 Q142 241 136 245 Q130 241 130 237Z" fill="#4B2E1E" opacity="0.7"/>
+        <!-- Steam from cup -->
+        <path d="M128 232 Q124 220 128 210" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M140 230 Q136 218 140 208" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M152 232 Q148 220 152 210" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Controls -->
+        <circle cx="95" cy="140" r="8" fill="#C68B3C"/>
+        <circle cx="115" cy="140" r="8" fill="#888"/>
+        <circle cx="165" cy="140" r="8" fill="#888"/>
+        <circle cx="185" cy="140" r="8" fill="#4ade80"/>
+        <!-- Logo on machine -->
+        <text x="140" y="175" font-size="7" fill="#C68B3C" text-anchor="middle" font-family="serif" opacity="0.8">ALFUQAD</text>
+        <!-- Counter -->
+        <rect x="30" y="240" width="220" height="20" rx="4" fill="#1B1B1B"/>
+        <rect x="20" y="258" width="240" height="12" rx="3" fill="#2C1810"/>
+        <!-- Coffee beans decorative -->
+        <ellipse cx="65" cy="200" rx="10" ry="13" fill="#C68B3C" opacity="0.5" transform="rotate(-20,65,200)"/>
+        <path d="M65 189 Q69 200 65 211" stroke="#4B2E1E" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+        <ellipse cx="215" cy="210" rx="8" ry="11" fill="#8B6350" opacity="0.5" transform="rotate(15,215,210)"/>
+        <path d="M215 200 Q219 210 215 220" stroke="#4B2E1E" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BREWING LAB -->
+<section id="brewing">
+  <div class="brewing-container">
+    <div class="reveal" style="text-align:center">
+      <p class="section-eyebrow">✦ Interactive Brewing Lab</p>
+      <h2 class="section-title">Proses <span class="gold">Meracik</span><br>Kopi Kami</h2>
+    </div>
+    <div class="brew-steps reveal">
+      <button class="brew-step active clickable" onclick="showBrew(0)">🌱 Biji Kopi</button>
+      <button class="brew-step clickable" onclick="showBrew(1)">⚙️ Penggilingan</button>
+      <button class="brew-step clickable" onclick="showBrew(2)">🔥 Penyeduhan</button>
+      <button class="brew-step clickable" onclick="showBrew(3)">🎨 Latte Art</button>
+      <button class="brew-step clickable" onclick="showBrew(4)">☕ Sajian Sempurna</button>
+    </div>
+    <div class="brew-machine reveal" id="brewMachine">
+      <div class="brew-display" id="brewDisplay">
+        <div class="brew-icon" id="brewIcon">🌱</div>
+        <h3 class="brew-title" id="brewTitle">Biji Kopi Pilihan</h3>
+        <p class="brew-desc" id="brewDesc">Setiap pagi, Darma memilih dengan teliti biji kopi terbaik dari pegunungan Sulawesi. Hanya biji arabika grade A yang lolos seleksi ketat kami.</p>
+      </div>
+      <div class="brew-progress">
+        <div class="brew-dot active" id="bd0"></div>
+        <div class="brew-dot" id="bd1"></div>
+        <div class="brew-dot" id="bd2"></div>
+        <div class="brew-dot" id="bd3"></div>
+        <div class="brew-dot" id="bd4"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MENU -->
+<section id="menu">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="reveal" style="text-align:center">
+      <p class="section-eyebrow">✦ Signature Menu</p>
+      <h2 class="section-title">Menu <span class="gold">Andalan</span><br>Alfuqad</h2>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card clickable reveal" onclick="this.style.transform='scale(0.97)';setTimeout(()=>this.style.transform='',200)">
+        <div class="menu-tag">Best Seller</div>
+        <span class="menu-emoji">☕</span>
+        <h3 class="menu-name">Alfuqad Signature</h3>
+        <p class="menu-desc">Espresso double shot dengan susu oat pilihan dan sentuhan karamel buatan tangan Rahmat.</p>
+        <div class="menu-price">Rp 35.000</div>
+        <div class="glow-effect"></div>
+      </div>
+      <div class="menu-card clickable reveal" onclick="this.style.transform='scale(0.97)';setTimeout(()=>this.style.transform='',200)">
+        <div class="menu-tag">New</div>
+        <span class="menu-emoji">🎨</span>
+        <h3 class="menu-name">Latte Art Nopal</h3>
+        <p class="menu-desc">Latte creamy dengan seni lukis khas Nopal—setiap cangkir adalah karya yang sayang diminum.</p>
+        <div class="menu-price">Rp 38.000</div>
+        <div class="glow-effect"></div>
+      </div>
+      <div class="menu-card clickable reveal" onclick="this.style.transform='scale(0.97)';setTimeout(()=>this.style.transform='',200)">
+        <span class="menu-emoji">⚙️</span>
+        <h3 class="menu-name">Cold Brew Darma</h3>
+        <p class="menu-desc">Digiling halus oleh Darma, diseduh dingin 18 jam. Rasa bold, smooth, dan penuh karakter.</p>
+        <div class="menu-price">Rp 32.000</div>
+        <div class="glow-effect"></div>
+      </div>
+      <div class="menu-card clickable reveal" onclick="this.style.transform='scale(0.97)';setTimeout(()=>this.style.transform='',200)">
+        <div class="menu-tag">Special</div>
+        <span class="menu-emoji">🌿</span>
+        <h3 class="menu-name">Sulawesi Arabika</h3>
+        <p class="menu-desc">Kopi tunggal single origin langsung dari petani lokal Tana Toraja, disajikan pour over.</p>
+        <div class="menu-price">Rp 42.000</div>
+        <div class="glow-effect"></div>
+      </div>
+      <div class="menu-card clickable reveal" onclick="this.style.transform='scale(0.97)';setTimeout(()=>this.style.transform='',200)">
+        <span class="menu-emoji">🍮</span>
+        <h3 class="menu-name">Caramel Macchiato</h3>
+        <p class="menu-desc">Espresso, susu hangat berbusa, dan saus karamel premium—manis dengan sentuhan pahit yang pas.</p>
+        <div class="menu-price">Rp 36.000</div>
+        <div class="glow-effect"></div>
+      </div>
+      <div class="menu-card clickable reveal" onclick="this.style.transform='scale(0.97)';setTimeout(()=>this.style.transform='',200)">
+        <span class="menu-emoji">🧊</span>
+        <h3 class="menu-name">Iced Matcha Latte</h3>
+        <p class="menu-desc">Matcha ceremonial grade Jepang dengan susu segar dingin. Segar, creamy, dan penuh energi.</p>
+        <div class="menu-price">Rp 34.000</div>
+        <div class="glow-effect"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TEAM -->
+<section id="team">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="reveal" style="text-align:center">
+      <p class="section-eyebrow">✦ Tim Barista Kami</p>
+      <h2 class="section-title">Trio <span class="gold">Maestro</span><br>di Balik Kopi</h2>
+    </div>
+    <div class="team-grid">
+      <!-- RAHMAT -->
+      <div class="team-card clickable reveal" onclick="triggerChar('rahmat')">
+        <div class="idle-indicator"></div>
+        <div class="team-avatar">
+          <svg viewBox="0 0 140 160" fill="none">
+            <circle cx="70" cy="62" r="40" fill="#C68B50"/>
+            <ellipse cx="58" cy="64" rx="6" ry="7" fill="#1B1B1B"/>
+            <ellipse cx="82" cy="64" rx="6" ry="7" fill="#1B1B1B"/>
+            <ellipse cx="59.5" cy="62" rx="2.5" ry="3" fill="white"/>
+            <ellipse cx="83.5" cy="62" rx="2.5" ry="3" fill="white"/>
+            <path d="M60 76 Q70 84 80 76" stroke="#4B2E1E" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M32 60 Q36 32 70 30 Q104 32 108 60 L102 53 Q70 38 38 53Z" fill="#1B1B1B"/>
+            <rect x="45" y="36" width="50" height="13" rx="6.5" fill="white"/>
+            <rect x="53" y="24" width="34" height="16" rx="4" fill="white"/>
+            <ellipse cx="53" cy="73" rx="9" ry="6" fill="#E8926A" opacity="0.45"/>
+            <ellipse cx="87" cy="73" rx="9" ry="6" fill="#E8926A" opacity="0.45"/>
+            <rect x="28" y="100" width="84" height="55" rx="12" fill="#4B2E1E"/>
+            <path d="M40 105 L40 153 Q70 158 100 153 L100 105Z" fill="white" opacity="0.1"/>
+          </svg>
+        </div>
+        <h3 class="team-name">Rahmat</h3>
+        <p class="team-role">Head Barista</p>
+        <p class="team-bio">Dengan pengalaman 7 tahun, Rahmat adalah jiwa dari Top Kopi Alfuqad. Espresso buatannya adalah yang paling ditunggu pelanggan setiap pagi.</p>
+      </div>
+      <!-- DARMA -->
+      <div class="team-card clickable reveal" onclick="triggerChar('darma')">
+        <div class="idle-indicator" style="background:#fbbf24;box-shadow:0 0 8px #fbbf24"></div>
+        <div class="team-avatar">
+          <svg viewBox="0 0 140 160" fill="none">
+            <circle cx="70" cy="62" r="38" fill="#D4A574"/>
+            <ellipse cx="59" cy="64" rx="5.5" ry="6.5" fill="#1B1B1B"/>
+            <ellipse cx="81" cy="64" rx="5.5" ry="6.5" fill="#1B1B1B"/>
+            <ellipse cx="60.5" cy="62" rx="2.5" ry="3" fill="white"/>
+            <ellipse cx="82.5" cy="62" rx="2.5" ry="3" fill="white"/>
+            <path d="M61 75 Q70 82 79 75" stroke="#4B2E1E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M34 58 Q38 34 70 32 Q102 34 106 58 L100 52 Q70 38 40 52Z" fill="#1B1B1B"/>
+            <rect x="46" y="38" width="48" height="12" rx="6" fill="white"/>
+            <rect x="53" y="26" width="34" height="16" rx="4" fill="white"/>
+            <ellipse cx="54" cy="73" rx="8" ry="5" fill="#E8926A" opacity="0.4"/>
+            <ellipse cx="86" cy="73" rx="8" ry="5" fill="#E8926A" opacity="0.4"/>
+            <rect x="28" y="98" width="84" height="57" rx="12" fill="#2C5F3C"/>
+            <path d="M40 104 L40 154 Q70 159 100 154 L100 104Z" fill="#3D6B4A" opacity="0.5"/>
+          </svg>
+        </div>
+        <h3 class="team-name">Darma</h3>
+        <p class="team-role">Coffee Grinder Specialist</p>
+        <p class="team-bio">Darma memahami bahwa ukuran gilingan menentukan rasa. Pengetahuannya tentang biji kopi Nusantara tidak tertandingi.</p>
+      </div>
+      <!-- NOPAL -->
+      <div class="team-card clickable reveal" onclick="triggerChar('nopal')">
+        <div class="idle-indicator" style="background:#a78bfa;box-shadow:0 0 8px #a78bfa"></div>
+        <div class="team-avatar">
+          <svg viewBox="0 0 140 160" fill="none">
+            <circle cx="70" cy="62" r="37" fill="#B8876A"/>
+            <ellipse cx="59" cy="63" rx="5.5" ry="7" fill="#1B1B1B"/>
+            <ellipse cx="81" cy="63" rx="5.5" ry="7" fill="#1B1B1B"/>
+            <ellipse cx="60.5" cy="61" rx="2.5" ry="3" fill="white"/>
+            <ellipse cx="82.5" cy="61" rx="2.5" ry="3" fill="white"/>
+            <path d="M61 74 Q70 82 79 74" stroke="#4B2E1E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M35 56 Q38 34 70 32 Q102 34 105 56" fill="#1B1B1B"/>
+            <circle cx="42" cy="48" r="7" fill="#1B1B1B"/>
+            <circle cx="54" cy="36" r="8" fill="#1B1B1B"/>
+            <circle cx="70" cy="32" r="9" fill="#1B1B1B"/>
+            <circle cx="86" cy="36" r="8" fill="#1B1B1B"/>
+            <circle cx="98" cy="48" r="7" fill="#1B1B1B"/>
+            <rect x="46" y="40" width="48" height="12" rx="6" fill="white"/>
+            <rect x="53" y="28" width="34" height="15" rx="4" fill="white"/>
+            <ellipse cx="54" cy="72" rx="8" ry="5" fill="#E8926A" opacity="0.45"/>
+            <ellipse cx="86" cy="72" rx="8" ry="5" fill="#E8926A" opacity="0.45"/>
+            <rect x="28" y="97" width="84" height="58" rx="12" fill="#6B3A7D"/>
+            <path d="M40 103 L40 154 Q70 159 100 154 L100 103Z" fill="#7D4A92" opacity="0.5"/>
+          </svg>
+        </div>
+        <h3 class="team-name">Nopal</h3>
+        <p class="team-role">Latte Art Artist</p>
+        <p class="team-bio">Tangan Nopal seperti pena seniman. Setiap cangkir yang keluar adalah kanvas—hati, bunga, hingga logo Alfuqad tercipta dari susu berbusa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="reveal" style="text-align:center">
+      <p class="section-eyebrow">✦ Galeri Kopi</p>
+      <h2 class="section-title">Momen <span class="gold">Berharga</span><br>di Alfuqad</h2>
+    </div>
+    <div class="gallery-track" id="galleryTrack">
+      <div class="gallery-item">
+        <div class="gallery-item-bg" style="background:linear-gradient(135deg,#2C1810,#4B2E1E)">☕</div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-title">Morning Ritual</div>
+          <div class="gallery-item-sub">Espresso pertama pagi hari</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-bg" style="background:linear-gradient(135deg,#1B3A2A,#2C5F3C)">🌿</div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-title">Bean Selection</div>
+          <div class="gallery-item-sub">Pilihan terbaik Sulawesi</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-bg" style="background:linear-gradient(135deg,#3D1F6E,#6B3A7D)">🎨</div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-title">Latte Art Session</div>
+          <div class="gallery-item-sub">Seni dalam secangkir susu</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-bg" style="background:linear-gradient(135deg,#3D2900,#8B5A00)">🍮</div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-title">Caramel Hour</div>
+          <div class="gallery-item-sub">Sore yang manis bersama sahabat</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-bg" style="background:linear-gradient(135deg,#0D2B1E,#1D5A3A)">🧊</div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-title">Cold Brew Craft</div>
+          <div class="gallery-item-sub">18 jam, satu rasa yang sempurna</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-bg" style="background:linear-gradient(135deg,#2E1515,#6B2C2C)">🌅</div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-title">Sunset Brew</div>
+          <div class="gallery-item-sub">Menutup hari dengan hangat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MINI GAME -->
+<section id="minigame">
+  <div class="game-container reveal">
+    <p class="section-eyebrow" style="text-align:center">✦ Mini Game</p>
+    <h2 class="section-title" style="text-align:center">Racik Kopi <span class="gold">Alfuqad</span></h2>
+    <p class="section-body" style="text-align:center;margin-bottom:1rem">Pilih 3 bahan untuk membuat kopi signature-mu!</p>
+    <div class="game-board glass">
+      <h3 class="game-title">☕ Kreasi Kopi-mu</h3>
+      <div class="cup-progress" id="cupProgress">
+        <span>⚪</span><span>⚪</span><span>⚪</span>
+      </div>
+      <div class="recipe-ingredients">
+        <div class="ingredient clickable" onclick="selectIngredient(this,'Espresso Double Shot ☕')">Espresso</div>
+        <div class="ingredient clickable" onclick="selectIngredient(this,'Susu Oat Segar 🥛')">Susu Oat</div>
+        <div class="ingredient clickable" onclick="selectIngredient(this,'Karamel Homemade 🍮')">Karamel</div>
+        <div class="ingredient clickable" onclick="selectIngredient(this,'Biji Arabika Toraja 🌱')">Arabika Toraja</div>
+        <div class="ingredient clickable" onclick="selectIngredient(this,'Es Batu Premium 🧊')">Es Batu</div>
+        <div class="ingredient clickable" onclick="selectIngredient(this,'Matcha Ceremonial 🍵')">Matcha</div>
+        <div class="ingredient clickable" onclick="selectIngredient(this,'Coklat Belgia 🍫')">Dark Chocolate</div>
+        <div class="ingredient clickable" onclick="selectIngredient(this,'Vanilla Bean 🌿')">Vanilla</div>
+      </div>
+      <div class="game-result" id="gameResult">Pilih 3 bahan favoritmu...</div>
+      <div>
+        <button class="game-btn clickable" onclick="brewGame()">☕ Seduh Sekarang!</button>
+        <button class="game-btn clickable" onclick="resetGame()" style="background:rgba(75,46,30,.4)">🔄 Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <!-- Sunset particles -->
+  <div class="sunset-particle" style="width:80px;height:80px;top:20%;left:10%;animation-delay:0s"></div>
+  <div class="sunset-particle" style="width:50px;height:50px;top:40%;right:15%;animation-delay:2s"></div>
+  <div class="sunset-particle" style="width:120px;height:120px;bottom:20%;left:20%;animation-delay:4s"></div>
+  <div class="sunset-particle" style="width:40px;height:40px;top:60%;right:30%;animation-delay:1s"></div>
+
+  <div class="closing-chars reveal">
+    <svg class="character-svg" viewBox="0 0 120 160" fill="none" style="width:110px">
+      <!-- Darma sitting with cup -->
+      <circle cx="60" cy="52" r="30" fill="#D4A574"/>
+      <ellipse cx="51" cy="54" rx="5" ry="6" fill="#1B1B1B"/>
+      <ellipse cx="69" cy="54" rx="5" ry="6" fill="#1B1B1B"/>
+      <path d="M52 64 Q60 71 68 64" stroke="#4B2E1E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M34 48 Q37 28 60 26 Q83 28 86 48 L81 43 Q60 32 39 43Z" fill="#1B1B1B"/>
+      <rect x="35" y="32" width="50" height="11" rx="5.5" fill="white"/>
+      <rect x="22" y="82" width="76" height="60" rx="12" fill="#2C5F3C"/>
+      <!-- Cup in hands -->
+      <rect x="42" y="118" width="36" height="26" rx="5" fill="white"/>
+      <ellipse cx="60" cy="118" rx="16" ry="3.5" fill="#C68B3C" opacity="0.7"/>
+      <path d="M78 126 Q84 126 84 131 Q84 136 78 136" stroke="#ddd" stroke-width="1.5" fill="none"/>
+    </svg>
+    <svg class="character-svg" viewBox="0 0 120 180" fill="none" style="width:130px">
+      <!-- Rahmat center, arms around friends -->
+      <circle cx="60" cy="55" r="34" fill="#C68B50"/>
+      <ellipse cx="49" cy="57" rx="6" ry="7" fill="#1B1B1B"/>
+      <ellipse cx="71" cy="57" rx="6" ry="7" fill="#1B1B1B"/>
+      <ellipse cx="50.5" cy="55" rx="2.5" ry="3" fill="white"/>
+      <ellipse cx="72.5" cy="55" rx="2.5" ry="3" fill="white"/>
+      <path d="M51 70 Q60 78 69 70" stroke="#4B2E1E" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M28 50 Q32 24 60 22 Q88 24 92 50 L86 44 Q60 30 34 44Z" fill="#1B1B1B"/>
+      <rect x="38" y="30" width="44" height="13" rx="6.5" fill="white"/>
+      <rect x="45" y="18" width="30" height="15" rx="4" fill="white"/>
+      <ellipse cx="44" cy="68" rx="9" ry="6" fill="#E8926A" opacity="0.4"/>
+      <ellipse cx="76" cy="68" rx="9" ry="6" fill="#E8926A" opacity="0.4"/>
+      <rect x="20" y="87" width="80" height="68" rx="12" fill="#4B2E1E"/>
+      <!-- Arms extending out -->
+      <path d="M20 100 Q5 110 5 125" stroke="#4B2E1E" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <path d="M100 100 Q115 110 115 125" stroke="#4B2E1E" stroke-width="14" stroke-linecap="round" fill="none"/>
+    </svg>
+    <svg class="character-svg" viewBox="0 0 120 160" fill="none" style="width:110px">
+      <!-- Nopal sitting with cup -->
+      <circle cx="60" cy="50" r="30" fill="#B8876A"/>
+      <ellipse cx="51" cy="52" rx="5" ry="7" fill="#1B1B1B"/>
+      <ellipse cx="69" cy="52" rx="5" ry="7" fill="#1B1B1B"/>
+      <path d="M52 63 Q60 70 68 63" stroke="#4B2E1E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M32 46 Q36 26 60 24 Q84 26 88 46" fill="#1B1B1B"/>
+      <circle cx="38" cy="40" r="7" fill="#1B1B1B"/>
+      <circle cx="49" cy="29" r="8" fill="#1B1B1B"/>
+      <circle cx="60" cy="25" r="9" fill="#1B1B1B"/>
+      <circle cx="71" cy="29" r="8" fill="#1B1B1B"/>
+      <circle cx="82" cy="40" r="7" fill="#1B1B1B"/>
+      <rect x="35" y="28" width="50" height="11" rx="5.5" fill="white"/>
+      <rect x="42" y="18" width="36" height="13" rx="4" fill="white"/>
+      <rect x="22" y="79" width="76" height="60" rx="12" fill="#6B3A7D"/>
+      <!-- Cup -->
+      <rect x="40" y="115" width="38" height="26" rx="5" fill="white"/>
+      <ellipse cx="59" cy="115" rx="17" ry="3.5" fill="#C68B3C" opacity="0.7"/>
+      <!-- Latte art -->
+      <path d="M49 118 Q52 115 55 118 Q58 115 61 118 Q61 122 55 126 Q49 122 49 118Z" fill="#4B2E1E" opacity="0.6"/>
+    </svg>
+  </div>
+
+  <p class="hero-eyebrow reveal">✦ Sebuah Cerita tentang Kopi dan Persahabatan ✦</p>
+  <h2 class="closing-title reveal">Hangat dalam<br><span style="color:var(--cg)">Setiap Cerita</span></h2>
+  <p class="closing-quote reveal">"Top Kopi Alfuqad — Hangat dalam setiap cerita."</p>
+  <div class="reveal">
+    <a href="#hero" class="cta-btn clickable">
+      Kembali ke Atas
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 15l-6-6-6 6"/>
+      </svg>
+    </a>
+  </div>
+  <p class="closing-tagline" style="margin-top:3rem">☕ Rahmat · Darma · Nopal · Alfuqad ☕</p>
+</section>
+
+<footer>
+  <div class="footer-logo">Top Kopi Alfuqad</div>
+  <p class="footer-text">© 2025 Top Kopi Alfuqad · Makassar, Sulawesi Selatan · ☕ Hangat dalam setiap cerita</p>
+</footer>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
+animRing();
+
+// LOADER
+window.addEventListener('load',()=>{
+  const fill=document.getElementById('loaderFill');
+  setTimeout(()=>{fill.style.width='100%'},100);
+  setTimeout(()=>{document.getElementById('loader').classList.add('hidden')},2200);
+});
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// CHARACTER ACTIONS
+const charData={
+  rahmat:{
+    actions:["Rahmat menuangkan espresso dengan presisi sempurna...","Extraksi 25 detik, tekanan 9 bar — begitulah Rahmat bekerja!","Shot espresso double sudah siap, harum di udara!","Rahmat memeriksa suhu air: tepat 93°C!"],
+    sub:"RAHMAT · HEAD BARISTA"
+  },
+  darma:{
+    actions:["Darma menggiling biji kopi segar pagi ini...","Ukuran gilingan medium-fine — khas resep Darma!","Aroma kopi arabika memenuhi seluruh ruangan!","Darma menyortir biji: hanya yang terbaik yang lolos!"],
+    sub:"DARMA · GRINDER SPECIALIST"
+  },
+  nopal:{
+    actions:["Nopal menuang susu dengan gerakan tangan yang lembut...","Sebuah hati terbentuk di permukaan latte...","Latte art logo Alfuqad — karya terbaru Nopal!","Nopal memutar cangkir sambil menuang — teknik rosetta!"],
+    sub:"NOPAL · LATTE ART ARTIST"
+  }
+};
+let actionTimer=null;
+function triggerChar(name){
+  const d=charData[name];
+  const txt=d.actions[Math.floor(Math.random()*d.actions.length)];
+  document.getElementById('charActionText').textContent=txt;
+  document.getElementById('charActionSub').textContent=d.sub;
+  const el=document.getElementById('charAction');
+  el.classList.add('show');
+  clearTimeout(actionTimer);
+  actionTimer=setTimeout(()=>el.classList.remove('show'),3500);
+  // Animate character
+  const svg=document.getElementById('char'+name.charAt(0).toUpperCase()+name.slice(1));
+  if(svg){
+    svg.style.transition='transform .15s';
+    svg.style.transform='scale(1.08) translateY(-5px)';
+    setTimeout(()=>{svg.style.transform='';},400);
+  }
+}
+
+// BREWING LAB
+const brewData=[
+  {icon:'🌱',title:'Biji Kopi Pilihan',desc:'Setiap pagi, Darma memilih dengan teliti biji kopi terbaik dari pegunungan Sulawesi. Hanya biji arabika grade A yang lolos seleksi ketat kami.'},
+  {icon:'⚙️',title:'Penggilingan Presisi',desc:'Mesin grinder Darma menggilingnya ke ukuran yang tepat—medium-fine untuk espresso, coarser untuk cold brew. Setiap mikron berpengaruh pada rasa.'},
+  {icon:'🔥',title:'Penyeduhan Sempurna',desc:'Rahmat menyeduh dengan air bersuhu 93°C, tekanan 9 bar. Ekstraksi berlangsung tepat 25 detik—menghasilkan espresso yang bold namun seimbang.'},
+  {icon:'🎨',title:'Latte Art Nopal',desc:'Nopal menuangkan susu berbusa dengan gerakan tangan yang terlatih. Setiap cangkir adalah kanvas—hati, bunga, atau logo Alfuqad tercipta dalam hitungan detik.'},
+  {icon:'☕',title:'Sajian Sempurna',desc:'Sebuah cangkir panas tersaji di hadapanmu. Aroma harum memenuhi udara. Inilah hasil kerja keras Rahmat, Darma, dan Nopal—hanya untukmu.'}
+];
+let currentBrew=0;
+function showBrew(i){
+  currentBrew=i;
+  const d=brewData[i];
+  document.getElementById('brewIcon').textContent=d.icon;
+  document.getElementById('brewTitle').textContent=d.title;
+  document.getElementById('brewDesc').textContent=d.desc;
+  document.querySelectorAll('.brew-step').forEach((s,j)=>s.classList.toggle('active',j===i));
+  for(let j=0;j<5;j++){document.getElementById('bd'+j).classList.toggle('active',j===i)}
+  // Animate machine
+  const m=document.getElementById('brewMachine');
+  m.style.transform='scale(0.98)';
+  setTimeout(()=>{m.style.transform='';},200);
+}
+// Auto advance brewing
+setInterval(()=>{showBrew((currentBrew+1)%5)},4000);
+
+// GALLERY DRAG
+const track=document.getElementById('galleryTrack');
+let isDragging=false,startX=0,scrollLeft=0;
+track.addEventListener('mousedown',e=>{isDragging=true;startX=e.pageX-track.offsetLeft;scrollLeft=track.scrollLeft;track.style.cursor='grabbing'});
+document.addEventListener('mouseup',()=>{isDragging=false;track.style.cursor='grab'});
+document.addEventListener('mousemove',e=>{if(!isDragging)return;const x=e.pageX-track.offsetLeft;track.scrollLeft=scrollLeft-(x-startX)*1.2});
+
+// MINI GAME
+let selectedIngredients=[];
+function selectIngredient(el,name){
+  if(el.classList.contains('selected')){
+    el.classList.remove('selected');
+    selectedIngredients=selectedIngredients.filter(i=>i!==name);
+  } else {
+    if(selectedIngredients.length>=3){
+      const first=document.querySelector('.ingredient.selected');
+      if(first){first.classList.remove('selected');selectedIngredients.shift();}
+    }
+    el.classList.add('selected');
+    selectedIngredients.push(name);
+  }
+  updateCupProgress();
+}
+function updateCupProgress(){
+  const icons=['⚪','🟤','☕'];
+  const filled=['⚪','🟡','🟤'];
+  const n=selectedIngredients.length;
+  const cups=['⚪','⚪','⚪'].map((c,i)=>i<n?'☕':c);
+  document.getElementById('cupProgress').innerHTML=cups.map(c=>`<span>${c}</span>`).join('');
+}
+const coffeeResults=[
+  '{a}, {b}, dan {c} — perpaduan yang bold dan kompleks! Rahmat menyebutnya "Masterpiece Alfuqad".',
+  'Hmm, {a} bertemu {b} dengan sentuhan {c}... Nopal akan melukis hati untukmu di atasnya!',
+  'Kombinasi {a} + {b} + {c} sungguh unik! Darma setuju: gilingan medium-fine cocok untuk ini.',
+  'Kopi-mu tersaji: {a}, {b}, dan {c}. Aromanya memenuhi seluruh café Alfuqad!',
+  '{a} dengan {b} dan {c} — ini adalah kopi yang akan kamu kenang seumur hidup!'
+];
+function brewGame(){
+  if(selectedIngredients.length<3){
+    document.getElementById('gameResult').textContent='Pilih 3 bahan dulu ya! ☕';return;
+  }
+  const template=coffeeResults[Math.floor(Math.random()*coffeeResults.length)];
+  const result=template.replace('{a}',selectedIngredients[0]).replace('{b}',selectedIngredients[1]).replace('{c}',selectedIngredients[2]);
+  document.getElementById('gameResult').innerHTML=`✨ ${result}`;
+  document.getElementById('cupProgress').innerHTML='<span>☕</span><span>☕</span><span>☕</span>';
+}
+function resetGame(){
+  selectedIngredients=[];
+  document.querySelectorAll('.ingredient').forEach(e=>e.classList.remove('selected'));
+  document.getElementById('gameResult').textContent='Pilih 3 bahan favoritmu...';
+  document.getElementById('cupProgress').innerHTML='<span>⚪</span><span>⚪</span><span>⚪</span>';
+}
+
+// PARALLAX
+window.addEventListener('scroll',()=>{
+  const scrollY=window.scrollY;
+  const heroBg=document.querySelector('.hero-bg');
+  if(heroBg) heroBg.style.transform=`translateY(${scrollY*.3}px)`;
+});
+
+// MOUSE PARALLAX on hero
+const hero=document.getElementById('hero');
+hero.addEventListener('mousemove',e=>{
+  const{left,top,width,height}=hero.getBoundingClientRect();
+  const x=(e.clientX-left)/width-.5;
+  const y=(e.clientY-top)/height-.5;
+  document.querySelector('.characters-scene').style.transform=`translate(${x*15}px,${y*8}px)`;
+});
+hero.addEventListener('mouseleave',()=>{
+  document.querySelector('.characters-scene').style.transform='';
+});
+
+// Animate steam elements
+document.querySelectorAll('.steam').forEach((s,i)=>{
+  s.style.animationDelay=`${i*.6}s`;
+  s.style.animation=`steamRise ${1.8+i*.3}s ease-in ${i*.5}s infinite`;
+});
+
+// Cup steam animation
+document.querySelectorAll('.cup-steam').forEach(s=>{
+  s.style.animation=`steamRise 2s ease-in infinite`;
+});
+</script>
+</body>
+</html>
